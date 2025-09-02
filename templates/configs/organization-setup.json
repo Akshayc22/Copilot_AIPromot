@@ -1,0 +1,27 @@
+{
+  "organization": {
+    "name": "YourOrganization",
+    "copilot_license": "business",
+    "repositories": {
+      "template_repo": "mobile-app-template",
+      "access_level": "read",
+      "required_teams": ["developers", "mobile-team"]
+    }
+  },
+  "security": {
+    "dependency_scanning": true,
+    "secret_scanning": true,
+    "code_scanning": true,
+    "branch_protection": {
+      "required_reviews": 2,
+      "dismiss_stale_reviews": true,
+      "require_code_owner_reviews": true
+    }
+  },
+  "copilot_settings": {
+    "suggestions": "enabled",
+    "public_code_suggestions": "disabled",
+    "ide_integrations": ["vscode", "android-studio", "intellij"],
+    "allowed_file_types": [".dart", ".yaml", ".json", ".md"]
+  }
+}

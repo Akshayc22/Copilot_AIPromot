@@ -1,0 +1,39 @@
+name: Flutter Project Generation
+description: Automated Flutter project generation using GitHub Copilot
+
+on:
+  workflow_dispatch:
+    inputs:
+      project_name:
+        description: 'Project Name'
+        required: true
+        type: string
+      theme_name:
+        description: 'Theme Selection'
+        required: true
+        type: choice
+        options:
+          - material
+          - cupertino
+          - custom
+      features:
+        description: 'Features (comma-separated)'
+        required: false
+        type: string
+        default: 'auth,navigation,api'
+
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Setup Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          flutter-version: '3.16.0'
+      - name: Generate Project
+        run: |
+          ./scripts/generate-project.sh \
+            "${{ github.event.inputs.project_name }}" \
+            "${{ github.event.inputs.theme_name }}" \
+            "${{ github.event.inputs.features }}"
